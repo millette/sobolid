@@ -8,6 +8,63 @@ import AvatarItem from "../components/avatar-item"
 import Body from "../components/body"
 import { pathPrefix } from "../routes"
 
+const s = document.createElement("style")
+document.head.appendChild(s)
+
+let cnt = 0
+
+const colors = [
+  "#aa0000",
+  "#550000",
+
+  "#aa4400",
+  "#554400",
+
+  "#aa8800",
+  "#558800",
+
+  "#aa0044",
+  "#550044",
+
+  "#aa0088",
+  "#550088",
+]
+
+const x = setInterval(() => {
+  if (cnt === 10) clearInterval(x)
+  // document.documentElement.style
+  // const s = document.createElement("style")
+  // s.type = "text/css"
+  s.innerHTML = `
+  .skin {
+    fill: ${colors[cnt]} !important;
+  }
+  
+  .skin--dark {
+    fill: ${colors[cnt + 1]} !important;
+  }  
+  `
+  // document.head.appendChild(s)
+  cnt += 2
+}, 1000)
+
+/*
+.skin {
+  fill: #aa0000 !important;
+  stroke: #990000 !important;
+}
+
+.skin--dark {
+  fill: #550000 !important;
+  stroke: #cc0000 !important;
+}
+
+.skin--darker {
+  fill: #aa0000 !important;
+  stroke: #aa0000 !important;
+}
+*/
+
 const itemTypes: string[] = [
   "sprites/whole-armband.svg",
   "sprites/whole-belt.svg",
