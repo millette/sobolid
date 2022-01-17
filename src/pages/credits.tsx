@@ -1,6 +1,6 @@
 // npm
 import type { JSX } from "solid-js/jsx-runtime"
-import { createResource, createSignal, For, Show, Suspense } from "solid-js"
+import { createResource, createSignal, For, Show } from "solid-js"
 import { Title } from "solid-meta"
 
 // self
@@ -123,12 +123,14 @@ export default function Credits(): JSX.Element {
     tada
   )
 
+  const hashedVersion =
+    import.meta.env.MODE === "production"
+      ? `v.${import.meta.env.VITE_HASHED_VERSION}`
+      : import.meta.env.MODE
+
   return (
     <section class="bg-pink-100 text-gray-700 p-8">
-      <Title>
-        Credits page
-        <Suspense> ({hashedVersion()})</Suspense>
-      </Title>
+      <Title>Credits page ({hashedVersion})</Title>
       <h1 class="text-2xl font-bold">Credits</h1>
 
       <details>

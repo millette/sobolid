@@ -3,7 +3,7 @@
   "version": "0.0.0",
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
+    "build": "VITE_HASHED_VERSION=`git rev-parse HEAD` vite build",
     "deploy": "VITE_PATHPREFIX=/sobolid/ vite build && gh-pages -d dist",
     "serve": "vite preview",
     "format": "prettier --loglevel warn --write \"**/*.{js,css,md,ts,yaml,json,tsx,html}\"",
@@ -16,8 +16,8 @@
   "devDependencies": {
     "@typescript-eslint/eslint-plugin": "5.9.1",
     "@typescript-eslint/parser": "5.9.1",
-    "@unocss/preset-wind": "0.22.3",
-    "@unocss/reset": "0.22.3",
+    "@unocss/preset-wind": "0.22.4",
+    "@unocss/reset": "0.22.4",
     "eslint": "8.7.0",
     "eslint-config-prettier": "^8.3.0",
     "fast-glob": "3.2.11",
@@ -27,7 +27,7 @@
     "mrm": "^3.0.10",
     "prettier": ">=2",
     "typescript": "^4.5.4",
-    "unocss": "0.22.3",
+    "unocss": "0.22.4",
     "vite": "2.7.12",
     "vite-plugin-solid": "2.2.3"
   },
