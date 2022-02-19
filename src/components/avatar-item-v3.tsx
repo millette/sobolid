@@ -18,6 +18,7 @@ import {
   removePart,
 } from "~/utils/bodyparts"
 import { pathPrefix } from "~/routes"
+import exportPng from "~/utils/export-png"
 
 const nParts = createMemo(() => Object.keys(theParts()).length)
 
@@ -122,16 +123,27 @@ export default function AvatarItemV3(props: {
             <Show when={nParts()}>
               Number of parts: {nParts()}.{" "}
               <button
-                class="p-3 bg-red-600 text-white-300"
+                class="mx-3 p-3 bg-red-600 text-white-300"
                 onClick={clearCharAction}
               >
                 RESET
               </button>
+              <button
+                class="mx-3 p-3 bg-green-900 hover:bg-green-600 text-white-300"
+                onClick={exportPng}
+              >
+                Export PNG
+              </button>
+              <img id="output" src="/favicon.ico" width="560" height="560" />
             </Show>
           </p>
 
           <Show when={fullBody().length > 0} fallback="Pick a body type">
-            <svg viewBox="0 0 560 560" class="bg-white">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              viewBox="0 0 560 560"
+              class="bg-white"
+            >
               <For each={Object.keys(theParts())}>
                 {(items: string) => (
                   <For each={theParts()[items]}>

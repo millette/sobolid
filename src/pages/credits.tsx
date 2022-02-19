@@ -58,9 +58,6 @@ export default function Credits(): JSX.Element {
       ? `v.${import.meta.env.VITE_HASHED_VERSION}`
       : import.meta.env.MODE
 
-  //      <button onClick={setSelected.bind(null, i())}>
-  //              <button onClick={[setSelected, i()]}>
-
   return (
     <section class="bg-pink-100 text-gray-700 p-8">
       <Title>Credits page ({hashedVersion})</Title>
